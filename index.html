@@ -646,12 +646,13 @@ html.rm .swave{display:none}
 :root[data-theme="dark"]{
   color-scheme:dark;
   --void:#0b0910;--paper:#121019;--ink:#ece7f5;--soft:#bdb5cc;--slate:#8c849c;--faint:#564f63;
-  --bg-rgb:11,9,16;--paper-rgb:18,16,25;--ink-rgb:236,231,245;--line-rgb:212,182,118;--shade-rgb:0,0,0;
-  --rule:rgba(212,182,118,.16);
+  --edge-c:212,182,118;--glow-c:160,110,255;--gl:1;
+  --bg-rgb:11,9,16;--paper-rgb:18,16,25;--ink-rgb:236,231,245;--line-rgb:var(--edge-c);--shade-rgb:0,0,0;
+  --rule:rgba(var(--edge-c),.16);
   --acc:#c4a6ff;--acc-2:#a983ff;--acc-rgb:170 128 255;
-  --edge:rgba(212,182,118,.38);--edge-hi:#d9bc7c;--fig:#d9bc7c;
-  --glow:rgba(160,110,255,.55);--glow-2:rgba(160,110,255,.22);
-  --sig:#b48cff;--sig-dim:rgba(170,128,255,.1);--amber:#d9bc7c;
+  --edge:rgba(var(--edge-c),.4);--edge-hi:rgb(var(--edge-c));--fig:rgb(var(--edge-c));
+  --glow:rgba(var(--glow-c),calc(.55 * var(--gl)));--glow-2:rgba(var(--glow-c),calc(.24 * var(--gl)));
+  --sig:#b48cff;--sig-dim:rgba(170,128,255,.1);--amber:rgb(var(--edge-c));
   --pill-on:transparent;--pill-on-ink:#ece7f5;
   --og1:#1c1726;--og2:#0e0c14;
 }
@@ -712,6 +713,36 @@ body::before{background:rgba(var(--bg-rgb),.9)}
 .tbtn .moon{transform:translateY(130%) rotate(-40deg);opacity:0}
 :root[data-theme="dark"] .tbtn .sun{transform:translateY(-130%) rotate(60deg);opacity:0}
 :root[data-theme="dark"] .tbtn .moon{transform:none;opacity:1}
+/* paleta de bordes y brillo */
+.pwrap{position:relative;display:none}
+:root[data-theme="dark"] .pwrap{display:block}
+.pbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--edge);background:rgba(var(--paper-rgb),.6);cursor:pointer;transition:border-color .3s,box-shadow .4s,transform .4s var(--ease)}
+.pbtn:hover,.pbtn[aria-expanded="true"]{border-color:var(--edge-hi);box-shadow:0 0 18px -4px var(--glow);transform:scale(1.06)}
+.pbtn i{width:16px;height:16px;border-radius:50%;background:rgb(var(--edge-c));box-shadow:0 0 0 2px var(--void),0 0 0 3px var(--edge),0 0 10px rgba(var(--glow-c),calc(.6 * var(--gl)))}
+.pal{position:absolute;top:calc(100% + 14px);right:-60px;z-index:80;width:290px;padding:20px 22px 18px;border-radius:18px;border:1px solid var(--edge);background:rgba(var(--paper-rgb),.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 30px 60px -20px #000,0 0 40px -16px var(--glow);opacity:0;visibility:hidden;transform:translateY(-8px) scale(.96);transform-origin:top right;transition:opacity .3s ease,transform .45s var(--ease),visibility 0s linear .45s}
+.pal.open{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .45s var(--ease)}
+.pal h4{font:400 21px var(--serif);color:var(--ink)}
+.pal .lbl2{margin:16px 0 10px;font-size:12px;color:var(--slate)}
+.sw{display:flex;justify-content:space-between}
+.swb{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;color:var(--soft);cursor:pointer;background:none;border:0;padding:0;transition:color .3s}
+.swb i{width:38px;height:38px;border-radius:50%;background:var(--c);border:3px solid rgb(var(--paper-rgb));box-shadow:0 0 0 1px rgba(var(--ink-rgb),.18);transition:box-shadow .35s,transform .35s var(--ease)}
+.swb:hover i{transform:scale(1.08)}
+.swb[aria-pressed="true"] i{box-shadow:0 0 0 1.5px var(--c),0 0 18px -2px var(--c)}
+.swb[aria-pressed="true"]{color:var(--ink)}
+.swb.adv i{background:conic-gradient(from 90deg,#ff5a5a,#ffe35a,#5aff7a,#5ae8ff,#6a5aff,#ff5ae0,#ff5a5a)}
+.swb.adv[aria-pressed="true"] i{box-shadow:0 0 0 1.5px rgb(var(--edge-c)),0 0 18px -2px rgb(var(--edge-c))}
+.wheelc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.wheelc.open{grid-template-rows:1fr}
+.wheelc>div{overflow:hidden}
+.cwheel{position:relative;width:176px;height:176px;margin:20px auto 6px;border-radius:50%;touch-action:none;cursor:crosshair;background:radial-gradient(circle closest-side,#f4f0ff 0,rgba(244,240,255,0) 100%),conic-gradient(from 90deg,hsl(0 85% 66%),hsl(60 85% 66%),hsl(120 85% 66%),hsl(180 85% 66%),hsl(240 85% 66%),hsl(300 85% 66%),hsl(360 85% 66%));box-shadow:0 0 0 1px var(--edge),0 0 34px -8px var(--glow);transform:scale(.85) rotate(-40deg);opacity:0;transition:transform .7s var(--ease),opacity .4s}
+.wheelc.open .cwheel{transform:none;opacity:1}
+.knob{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid #fff;background:rgb(var(--edge-c));box-shadow:0 0 0 1px rgba(0,0,0,.45),0 3px 10px rgba(0,0,0,.5);pointer-events:none}
+.glw{display:flex;align-items:center;gap:12px}
+.glw input{flex:1;accent-color:rgb(var(--glow-c));cursor:pointer}
+.glw span{min-width:3ch;text-align:right;font-size:13px;color:var(--soft)}
+.preset{margin-top:14px;font-size:12px;color:var(--slate);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.preset:hover{color:var(--ink)}
+@media (max-width:760px){.pal{position:fixed;top:72px;right:16px;left:16px;width:auto}}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 @media (max-width:760px){.nright{gap:10px}}
 </style>
@@ -734,7 +765,23 @@ body::before{background:rgba(var(--bg-rgb),.9)}
   </nav>
   <div class="nright">
     <span class="status"><i aria-hidden="true"></i>Abierto a oportunidades</span>
-    <button class="tbtn" id="tbtn" type="button" aria-label="Cambiar a tema oscuro"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    <div class="pwrap"><button class="pbtn" id="pbtn" type="button" aria-label="Color de bordes y brillo" aria-expanded="false" aria-controls="pal"><i></i></button>
+      <div class="pal" id="pal" role="dialog" aria-label="Bordes y brillo">
+        <h4>Bordes y brillo</h4>
+        <p class="lbl2">Color de bordes y figuras</p>
+        <div class="sw" id="sw">
+          <button class="swb" type="button" data-p="gold" style="--c:#d9bc7c" aria-pressed="false"><i></i>Oro</button>
+          <button class="swb" type="button" data-p="silver" style="--c:#cfd3dc" aria-pressed="false"><i></i>Plata</button>
+          <button class="swb" type="button" data-p="purple" style="--c:#b48cff" aria-pressed="false"><i></i>Morado</button>
+          <button class="swb adv" type="button" data-p="custom" aria-pressed="false" aria-expanded="false"><i></i>Avanzado</button>
+        </div>
+        <div class="wheelc" id="wheelc"><div><div class="cwheel" id="cwheel" role="slider" aria-label="Círculo cromático" tabindex="0"><span class="knob" id="knob"></span></div></div></div>
+        <p class="lbl2">Brillo neón</p>
+        <div class="glw"><input type="range" id="glr" min="0" max="100" value="50" aria-label="Intensidad del brillo"><span id="glv">50</span></div>
+        <button class="preset" id="preset" type="button">Restablecer</button>
+      </div></div>
+    
+<button class="tbtn" id="tbtn" type="button" aria-label="Cambiar a tema oscuro"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
     <button class="ncta" data-go="5">Hablemos</button>
   </div>
 </header>
@@ -1854,6 +1901,65 @@ var MEDIA = {
     go(cur + dir, true);
   }
 })();
+</script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var PRESETS = { gold: ["212,182,118", "160,110,255"], silver: ["207,211,220", "160,110,255"], purple: ["180,140,255", "160,110,255"] };
+  var st = { p: "gold", h: 270, s: 0.6, gl: 50 };
+  try { var sv = JSON.parse(localStorage.getItem("edges") || "null"); if (sv) for (var k in sv) st[k] = sv[k]; } catch (e) {}
+  function hsv2rgb(h, s) { // luminosidad alta para que se lea sobre negro
+    var l = 0.72 - 0.08 * s, c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2, r, g, b;
+    if (h < 60) { r = c; g = x; b = 0; } else if (h < 120) { r = x; g = c; b = 0; } else if (h < 180) { r = 0; g = c; b = x; }
+    else if (h < 240) { r = 0; g = x; b = c; } else if (h < 300) { r = x; g = 0; b = c; } else { r = c; g = 0; b = x; }
+    return [r, g, b].map(function (v) { return Math.round((v + m) * 255); }).join(",");
+  }
+  function apply(save) {
+    var edge, glow;
+    if (st.p === "custom") { edge = hsv2rgb(st.h, st.s); glow = edge; } else { edge = PRESETS[st.p][0]; glow = PRESETS[st.p][1]; }
+    root.style.setProperty("--edge-c", edge);
+    root.style.setProperty("--glow-c", glow);
+    root.style.setProperty("--gl", (st.gl / 50).toFixed(2));
+    var sw = document.querySelectorAll(".swb");
+    for (var i = 0; i < sw.length; i++) sw[i].setAttribute("aria-pressed", sw[i].getAttribute("data-p") === st.p);
+    var knob = document.getElementById("knob"), wc = document.getElementById("cwheel");
+    if (knob && wc) { var R = 88, a = st.h * Math.PI / 180; knob.style.left = (R + Math.cos(a) * st.s * R) + "px"; knob.style.top = (R + Math.sin(a) * st.s * R) + "px"; }
+    var glr = document.getElementById("glr"); if (glr) { glr.value = st.gl; document.getElementById("glv").textContent = st.gl; }
+    if (save) try { localStorage.setItem("edges", JSON.stringify(st)); } catch (e) {}
+  }
+  apply(false);
+  if (!document.getElementById("pbtn")) return;
+
+  var pbtn = document.getElementById("pbtn"), pal = document.getElementById("pal"), wheelc = document.getElementById("wheelc"), adv = document.querySelector(".swb.adv");
+  function openWheel(o) { wheelc.classList.toggle("open", o); adv.setAttribute("aria-expanded", o); }
+  function toggle(o) { pal.classList.toggle("open", o); pbtn.setAttribute("aria-expanded", o); if (o) openWheel(st.p === "custom"); }
+  pbtn.addEventListener("click", function (e) { e.stopPropagation(); toggle(!pal.classList.contains("open")); });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".pwrap")) toggle(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && pal.classList.contains("open")) { toggle(false); pbtn.focus(); } }, true);
+  pal.addEventListener("wheel", function (e) { e.stopPropagation(); }, { passive: true });
+  pal.addEventListener("keydown", function (e) { e.stopPropagation(); });
+
+  document.getElementById("sw").addEventListener("click", function (e) {
+    var b = e.target.closest(".swb"); if (!b) return;
+    st.p = b.getAttribute("data-p"); openWheel(st.p === "custom"); apply(true);
+  });
+  var wc = document.getElementById("cwheel"), drag = false;
+  function pick(e) {
+    var r = wc.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+    st.h = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360; st.s = Math.min(1, Math.hypot(x, y) / (r.width / 2)); st.p = "custom"; apply(true);
+  }
+  wc.addEventListener("pointerdown", function (e) { drag = true; wc.setPointerCapture(e.pointerId); pick(e); });
+  wc.addEventListener("pointermove", function (e) { if (drag) pick(e); });
+  wc.addEventListener("pointerup", function () { drag = false; });
+  wc.addEventListener("keydown", function (e) {
+    var d = { ArrowLeft: -6, ArrowRight: 6 }[e.key], ds = { ArrowUp: 0.05, ArrowDown: -0.05 }[e.key];
+    if (d) st.h = (st.h + d + 360) % 360; else if (ds) st.s = Math.max(0, Math.min(1, st.s + ds)); else return;
+    e.preventDefault(); st.p = "custom"; apply(true);
+  });
+  document.getElementById("glr").addEventListener("input", function (e) { st.gl = +e.target.value; apply(true); });
+  document.getElementById("preset").addEventListener("click", function () { st = { p: "gold", h: 270, s: 0.6, gl: 50 }; openWheel(false); apply(true); });
+})();
+
 </script>
 <script>
 (function () {

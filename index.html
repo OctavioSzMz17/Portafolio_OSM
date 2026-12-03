@@ -296,26 +296,39 @@ html.cur-on,html.cur-on *{cursor:none !important}
   .zin img{max-height:44vh}
 }
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* interruptor de idioma */
+.lang{position:relative;display:grid;grid-template-columns:1fr 1fr;height:40px;padding:4px;border-radius:999px;border:1px solid var(--tile-b);background:rgba(var(--paper-rgb),.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .3s,box-shadow .4s}
+.lang:hover{border-color:var(--edge-hi);box-shadow:0 0 18px -6px var(--glow)}
+.lang button{position:relative;z-index:1;width:38px;font:700 11.5px var(--sans);letter-spacing:.1em;color:var(--slate);transition:color .35s}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-checked="true"]{color:var(--void)}
+.lang i{position:absolute;top:4px;bottom:4px;left:4px;width:38px;border-radius:999px;background:var(--ink);transform:translateX(calc(var(--l,0) * 100%));transition:transform .55s var(--spring),background .4s}
+:root[data-theme="dark"] .lang button[aria-checked="true"]{color:#0a0910}
+:root[data-theme="dark"] .lang i{background:rgb(var(--edge-c));box-shadow:0 0 16px -4px var(--glow)}
+html.vt-lang::view-transition-old(root){animation:lgOut .3s cubic-bezier(.4,0,1,1) both}
+html.vt-lang::view-transition-new(root){animation:lgIn .5s cubic-bezier(.2,.75,.1,1) both}
+@keyframes lgOut{to{opacity:0;filter:blur(8px);transform:translateY(-10px)}}
+@keyframes lgIn{from{opacity:0;filter:blur(8px);transform:translateY(12px)}}
 </style>
 </head>
 <body>
 <div class="intro" id="intro" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><text x="60" y="70">os</text></svg></div>
 
-<div class="view" id="view" aria-label="Mapa del portafolio">
+<div class="view" id="view" aria-label="Mapa del portafolio" data-i18n-aria="mapSub">
   <div class="grid" id="grid" aria-hidden="true"></div>
   <div class="world" id="world">
     <svg class="links" id="links" viewBox="-900 -600 2200 1300" aria-hidden="true"></svg>
     <section class="hub" id="hub" data-x="0" data-y="0">
       <div class="top">
-        <div class="av"><i>os</i><div><b>Octavio Sánchez Mendoza</b><span>Ingeniería en Software · último cuatrimestre</span></div></div>
-        <span class="live"><i></i>Abierto a oportunidades</span>
+        <div class="av"><i>os</i><div><b>Octavio Sánchez Mendoza</b><span data-i18n="role">Ingeniería en Software · último cuatrimestre</span></div></div>
+        <span class="live"><i></i><span data-i18n="live">Abierto a oportunidades</span></span>
       </div>
-      <h1>Yo decido qué se construye. <em>La IA escribe el código.</em></h1>
-      <p>Diseño la arquitectura de sistemas backend con agentes de IA, dirijo a Claude Code para construirlos y compruebo que funcionen. Lo digo de frente porque es parte de lo que sé hacer.</p>
+      <h1 data-i18n-html="h1">Yo decido qué se construye. <em>La IA escribe el código.</em></h1>
+      <p data-i18n="lead">Diseño la arquitectura de sistemas backend con agentes de IA, dirijo a Claude Code para construirlos y compruebo que funcionen. Lo digo de frente porque es parte de lo que sé hacer.</p>
       <div class="row">
-        <button class="chipb solid" data-open="p0" data-cur="Abrir">Ver proyectos <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <button class="chipb" data-open="method">Cómo trabajo</button>
-        <button class="chipb" data-open="contact">Hablemos</button>
+        <button class="chipb solid" data-open="p0" data-cur="Abrir" data-i18n-cur="open"><span data-i18n="seeProjects">Ver proyectos</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="chipb" data-open="method" data-i18n="howIWork">Cómo trabajo</button>
+        <button class="chipb" data-open="contact" data-i18n="talk">Hablemos</button>
       </div>
     </section>
     <!--NODES-->
@@ -323,22 +336,23 @@ html.cur-on,html.cur-on *{cursor:none !important}
 </div>
 
 <header class="hdr">
-  <p class="who">Octavio Sánchez<span>Mapa del portafolio</span></p>
+  <p class="who">Octavio Sánchez<span data-i18n="mapSub">Mapa del portafolio</span></p>
   <div class="hr">
-    <div class="pwrap"><button class="pbtn" id="pbtn" type="button" aria-label="Color de bordes y brillo" aria-expanded="false" aria-controls="pal"><i></i></button>
-      <div class="pal" id="pal" role="dialog" aria-label="Bordes y brillo">
-        <h4>Bordes y brillo</h4>
-        <p class="lbl2">Color de bordes y figuras</p>
+    <div class="lang" id="lang" role="radiogroup" aria-label="Idioma" data-i18n-aria="langAria"><i></i><button type="button" role="radio" data-lang="es" aria-checked="true">ES</button><button type="button" role="radio" data-lang="en" aria-checked="false">EN</button></div>
+    <div class="pwrap"><button class="pbtn" id="pbtn" type="button" data-i18n-aria="palAria" aria-label="Color de bordes y brillo" aria-expanded="false" aria-controls="pal"><i></i></button>
+      <div class="pal" id="pal" role="dialog" aria-label="Bordes y brillo" data-i18n-aria="palTitle">
+        <h4 data-i18n="palTitle">Bordes y brillo</h4>
+        <p class="lbl2" data-i18n="palEdge">Color de bordes y figuras</p>
         <div class="sw" id="sw">
-          <button class="swb" type="button" data-p="gold" style="--c:#d9bc7c" aria-pressed="false"><i></i>Oro</button>
-          <button class="swb" type="button" data-p="silver" style="--c:#cfd3dc" aria-pressed="false"><i></i>Plata</button>
-          <button class="swb" type="button" data-p="purple" style="--c:#b48cff" aria-pressed="false"><i></i>Morado</button>
-          <button class="swb adv" type="button" data-p="custom" aria-pressed="false" aria-expanded="false"><i></i>Avanzado</button>
+          <button class="swb" type="button" data-p="gold" style="--c:#d9bc7c" aria-pressed="false"><i></i><span data-i18n="gold">Oro</span></button>
+          <button class="swb" type="button" data-p="silver" style="--c:#cfd3dc" aria-pressed="false"><i></i><span data-i18n="silver">Plata</span></button>
+          <button class="swb" type="button" data-p="purple" style="--c:#b48cff" aria-pressed="false"><i></i><span data-i18n="purple">Morado</span></button>
+          <button class="swb adv" type="button" data-p="custom" aria-pressed="false" aria-expanded="false"><i></i><span data-i18n="adv">Avanzado</span></button>
         </div>
-        <div class="wheelc" id="wheelc"><div><div class="cwheel" id="cwheel" role="slider" aria-label="Círculo cromático" tabindex="0"><span class="knob" id="knob"></span></div></div></div>
-        <p class="lbl2">Brillo neón</p>
-        <div class="glw"><input type="range" id="glr" min="0" max="100" value="50" aria-label="Intensidad del brillo"><span id="glv">50</span></div>
-        <button class="preset" id="preset" type="button">Restablecer</button>
+        <div class="wheelc" id="wheelc"><div><div class="cwheel" id="cwheel" role="slider" aria-label="Círculo cromático" data-i18n-aria="wheel" tabindex="0"><span class="knob" id="knob"></span></div></div></div>
+        <p class="lbl2" data-i18n="glow">Brillo neón</p>
+        <div class="glw"><input type="range" id="glr" min="0" max="100" value="50" aria-label="Intensidad del brillo" data-i18n-aria="glowAria"><span id="glv">50</span></div>
+        <button class="preset" id="preset" type="button" data-i18n="reset">Restablecer</button>
       </div></div>
     
 
@@ -349,30 +363,30 @@ html.cur-on,html.cur-on *{cursor:none !important}
   </div>
 </header>
 
-<p class="hint" id="hint">Arrastra para moverte · Ctrl + rueda para acercar · toca un nodo</p>
+<p class="hint" id="hint" data-i18n="hint">Arrastra para moverte · Ctrl + rueda para acercar · toca un nodo</p>
 
-<aside class="panel" id="panel" role="dialog" aria-label="Detalle">
+<aside class="panel" id="panel" role="dialog" aria-label="Detalle" data-i18n-aria="detail">
   <div class="pbar">
-    <button class="ib" id="pclose" aria-label="Volver al mapa"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button class="ib" id="pclose" aria-label="Volver al mapa" data-i18n-aria="back"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="pnav"><span id="ppos"></span>
-      <button class="ib" data-step="-1" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <button class="ib" data-step="1" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="ib" data-step="-1" aria-label="Anterior" data-i18n-aria="prev"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="ib" data-step="1" aria-label="Siguiente" data-i18n-aria="next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
   </div>
   <div class="pscroll" id="pscroll"><div class="pin" id="pin"></div></div>
 </aside>
 
-<nav class="dock" id="dock" aria-label="Secciones">
-  <button class="zb" id="home" aria-label="Vista general" data-cur="Mapa"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="2.2"/></svg></button>
+<nav class="dock" id="dock" aria-label="Secciones" data-i18n-aria="sections">
+  <button class="zb" id="home" aria-label="Vista general" data-cur="Mapa" data-i18n-aria="overview" data-i18n-cur="mapCur"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="2.2"/></svg></button>
   <span class="sep"></span>
   <div class="dl" id="dl"><span class="dpill" id="dpill"></span></div>
   <span class="sep"></span>
-  <button class="zb" id="zout" aria-label="Alejar"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
-  <button class="zb" id="zin2" aria-label="Acercar"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button>
+  <button class="zb" id="zout" aria-label="Alejar" data-i18n-aria="zoomOut"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+  <button class="zb" id="zin2" aria-label="Acercar" data-i18n-aria="zoomIn"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button>
 </nav>
 
-<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Certificado">
-  <button class="ib zx" id="zx" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Certificado" data-i18n-aria="certAria">
+  <button class="ib zx" id="zx" aria-label="Cerrar" data-i18n-aria="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="zin" id="zinb"></div>
 </div>
 <div class="ring" id="ring" aria-hidden="true"><span id="ringt">Abrir</span></div><div class="dot" id="dot" aria-hidden="true"></div>
@@ -554,6 +568,154 @@ var MEDIA = {
   function pad(n) { return (n < 9 ? "0" : "") + (n + 1); }
   var ARR = '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>';
   var root = document.documentElement, body = document.body;
+  /* ===================== IDIOMA (ES / EN) ===================== */
+  var UI = {
+    es: {
+      title: "Octavio Sánchez Mendoza | Ingeniería de software con agentes de IA",
+      desc: "Portafolio de Octavio Sánchez Mendoza: arquitectura backend y sistemas con agentes LLM, construidos dirigiendo a Claude Code.",
+      mapSub: "Mapa del portafolio", role: "Ingeniería en Software · último cuatrimestre", live: "Abierto a oportunidades",
+      h1: "Yo decido qué se construye. <em>La IA escribe el código.</em>",
+      lead: "Diseño la arquitectura de sistemas backend con agentes de IA, dirijo a Claude Code para construirlos y compruebo que funcionen. Lo digo de frente porque es parte de lo que sé hacer.",
+      seeProjects: "Ver proyectos", howIWork: "Cómo trabajo", talk: "Hablemos",
+      hint: "Arrastra para moverte · Ctrl + rueda para acercar · toca un nodo",
+      palAria: "Color de bordes y brillo", palTitle: "Bordes y brillo", palEdge: "Color de bordes y figuras", gold: "Oro", silver: "Plata", purple: "Morado", adv: "Avanzado",
+      wheel: "Círculo cromático", glow: "Brillo neón", glowAria: "Intensidad del brillo", reset: "Restablecer",
+      toDark: "Cambiar a tema oscuro", toLight: "Cambiar a tema claro",
+      back: "Volver al mapa", prev: "Anterior", next: "Siguiente", detail: "Detalle",
+      overview: "Vista general", zoomOut: "Alejar", zoomIn: "Acercar", sections: "Secciones", mapCur: "Mapa", open: "Abrir", view: "Ver",
+      langAria: "Idioma", certAria: "Certificado", close: "Cerrar",
+      nMethod: "Método", nMethodS: "Cómo trabajo con IA", nSkills: "Skills", nSkillsS: "Lo que sé y lo que me falta",
+      nCerts: "Certificados", nCertsS: "8 cursos verificables", nContact: "Contacto", nContactS: "Hablemos", nProj: "Proyectos", nProjS: "4 sistemas",
+      project: "Proyecto", tDecided: "Lo que decidí", tAI: "Lo que hizo la IA", tLearned: "Lo que aprendí", soon: "pronto",
+      mH: "Cómo trabajo <em>con IA</em>", mP: "Cinco pasos que repito en cada proyecto: qué hago yo, qué hace la IA y en qué proyecto se nota.", me: "Yo",
+      sH: "Lo que sé <em>y lo que me falta</em>", sP: "Un mapa honesto, de lo que domino a lo que todavía quiero aprender.",
+      cH: "Formación <em>verificable</em>", cP: "Ocho cursos en línea con verificación pública: cinco de IA y agentes, tres de negocios.",
+      tagAI: "IA y agentes", tagBiz: "Negocios", issuer: "Emisor", date: "Fecha", duration: "Duración", verify: "Verificar certificado",
+      coH: "Busco un equipo de backend o AI engineering <em>donde aprender construyendo.</em>",
+      coP: "Me interesan las plataformas distribuidas y los sistemas con agentes. Si construyen algo así, me gustaría conversar.",
+      email: "Correo", coM1: "Español nativo · Inglés B2: redacto documentación técnica y me comunico con un equipo.", coM2: "Diseñado y dirigido por mí, construido con Claude."
+    },
+    en: {
+      title: "Octavio Sánchez Mendoza | Software engineering with AI agents",
+      desc: "Portfolio of Octavio Sánchez Mendoza: backend architecture and LLM agent systems, built by directing Claude Code.",
+      mapSub: "Portfolio map", role: "Software Engineering · final term", live: "Open to opportunities",
+      h1: "I decide what gets built. <em>AI writes the code.</em>",
+      lead: "I design the architecture of backend systems with AI agents, direct Claude Code to build them and verify that they work. I say it upfront because it's part of what I know how to do.",
+      seeProjects: "See projects", howIWork: "How I work", talk: "Let's talk",
+      hint: "Drag to move · Ctrl + wheel to zoom · tap a node",
+      palAria: "Edge color and glow", palTitle: "Edges & glow", palEdge: "Edge and shape color", gold: "Gold", silver: "Silver", purple: "Purple", adv: "Advanced",
+      wheel: "Color wheel", glow: "Neon glow", glowAria: "Glow intensity", reset: "Reset",
+      toDark: "Switch to dark theme", toLight: "Switch to light theme",
+      back: "Back to map", prev: "Previous", next: "Next", detail: "Details",
+      overview: "Overview", zoomOut: "Zoom out", zoomIn: "Zoom in", sections: "Sections", mapCur: "Map", open: "Open", view: "View",
+      langAria: "Language", certAria: "Certificate", close: "Close",
+      nMethod: "Method", nMethodS: "How I work with AI", nSkills: "Skills", nSkillsS: "What I know and what I'm missing",
+      nCerts: "Certificates", nCertsS: "8 verifiable courses", nContact: "Contact", nContactS: "Let's talk", nProj: "Projects", nProjS: "4 systems",
+      project: "Project", tDecided: "What I decided", tAI: "What the AI did", tLearned: "What I learned", soon: "soon",
+      mH: "How I work <em>with AI</em>", mP: "Five steps I repeat in every project: what I do, what the AI does and which project shows it.", me: "Me",
+      sH: "What I know <em>and what I'm missing</em>", sP: "An honest map, from what I've mastered to what I still want to learn.",
+      cH: "Verifiable <em>training</em>", cP: "Eight online courses with public verification: five on AI and agents, three on business.",
+      tagAI: "AI & agents", tagBiz: "Business", issuer: "Issuer", date: "Date", duration: "Duration", verify: "Verify certificate",
+      coH: "I'm looking for a backend or AI engineering team <em>where I can learn by building.</em>",
+      coP: "I'm interested in distributed platforms and agent systems. If you're building something like that, I'd love to talk.",
+      email: "Email", coM1: "Native Spanish · English B2: I write technical documentation and communicate with a team.", coM2: "Designed and directed by me, built with Claude."
+    }
+  };
+  var EN = {
+    P: [
+      { kind: "Insurance claims automation with LLM agents",
+        thesis: "The model proposes, the system decides.",
+        desc: "Two agents read a claim document and reason about it, but neither can write to the database. A deterministic layer verifies the key facts and nothing is saved without a person's approval.",
+        state: "Pull request open for review; one CI job still to fix",
+        facts: [["25", "adversarial cases"], ["6", "safety invariants"], ["5", "real bugs found"], ["7", "CI jobs"]],
+        ia: ["Implemented the LangGraph agents, the 4 MCP servers and the orchestrator.", "Wrote the adversarial suite, the observability layer and the CI pipeline."],
+        yo: ["I designed the architecture: agents propose and only a human confirms what gets persisted.", "I asked for a full analysis before building and paused the AI between phases.", "I proposed a customer portal where the policy is a server-controlled input, to make the error impossible instead of just detecting it. Not built yet."],
+        ap: ["With 183 unit tests passing, the human approval path was broken: none of them crossed serialization.", "Tracing fails open and the write gate fails closed, because the cost of being wrong is different.", "I have to stop the AI when it widens the scope: I asked for CI and it ended up migrating an authentication library."],
+        stack: ["Python", "FastAPI", "LangGraph", "MCP over SSE", "PostgreSQL", "Redis", "JWT & RBAC", "HMAC-SHA256", "Docker", "GitHub Actions", "Langfuse"] },
+      { kind: "Multi-tenant B2B2C SaaS marketplace",
+        thesis: "Two identities that never cross.",
+        desc: "Restaurants and optical shops sign up on their own, set up their store and sell. Customers discover stores and buy through a checkout that deducts inventory and prescriptions in a single transaction.",
+        state: "Backend in production on Render; the frontend isn't deployed yet",
+        facts: [["43", "endpoints"], ["10", "tables"], ["31", "tests"], ["40", "commits"]],
+        ia: ["Implemented the 14 backend and frontend modules with the same four-file structure.", "Wrote the 31 tests and commits that explain the why behind each change."],
+        yo: ["I wrote the technical rules (19 sections), the user stories and the schema before the first module.", "I defined that tenant_id comes from the verified token, never from the request.", "I rejected migrating products to MongoDB: it would have broken checkout atomicity.", "I asked to centralize the backend URL, which was hardcoded in 9 files."],
+        ap: ["How to keep two purchases from colliding: row locking with SELECT … FOR UPDATE.", "Without continuous integration, a misnamed folder kept the tests from running and nobody noticed.", "My branch discipline slipped: the last commits went straight to main."],
+        stack: ["Python", "FastAPI", "SQLAlchemy 2.0", "PostgreSQL with JSONB", "Redis", "Angular", "TypeScript", "Docker", "Render"] },
+      { kind: "Voice home assistant in Mexican Spanish",
+        thesis: "An agent can't say “done” without having done it.",
+        desc: "From my phone I control the Samsung TV, the computer and a smart lamp. A LangGraph server decides which tool to use, and guards outside the model check that what was asked actually happened.",
+        state: "Server on GitHub; the Android app and PC client aren't uploaded yet",
+        facts: [["338", "automated tests"], ["3", "components"], ["18.8k", "lines of code"], ["30", "commits on the server"]],
+        ia: ["Wrote the Kotlin app, the agent server, the PC client and the 338 tests.", "Diagnosed failures with read-only queries and reproduced each bug against the model."],
+        yo: ["I wrote the Phase 1 and Phase 2 technical documents.", "I set the rule: device logic lives on the server and the app only holds credentials, with a single scoped exception.", "I tested everything with my real TV, lamp, PC and phone, and reported each failure with its symptom.", "I rejected storing the PC PIN in the app after understanding the risk."],
+        ap: ["Models sometimes confirm actions they didn't take: deterministic guards outside the model fix it.", "How OAuth 2.0 works with SmartThings and why tokens are rotated.", "Taking something for granted without checking cost me time: nobody had tested the TV remote."],
+        stack: ["Kotlin", "Jetpack Compose", "FastAPI", "LangGraph", "OpenAI", "ElevenLabs", "WebSocket", "OAuth 2.0", "Vosk", "Render"] },
+      { kind: "Live helper for a ghost-hunting game on Roblox",
+        thesis: "The ranking is computed by code, not by the model.",
+        desc: "You mark the evidence and behaviors you observe during the match and the tool ranks the 21 ghosts by probability. A separate mode saves every real match to improve the catalog.",
+        state: "Works locally; the repository isn't published yet",
+        facts: [["21", "ghosts"], ["68", "cataloged traits"], ["24", "real matches logged"], ["3.2k", "lines of code"]],
+        ia: ["Implemented the web UI, the server, the agent pipelines, Docker and the native overlay.", "Researched the community wiki and cross-checked it with my spreadsheet."],
+        yo: ["I noticed almost every ghost does the same things; what sets them apart is how much, when and how intensely.", "I designed the learning mode: auto-saved matches and notes that grow the catalog.", "I decided the language model only writes comments and doesn't compute the ranking.", "I played 24 real matches to validate and correct."],
+        ap: ["A deterministic flow is more predictable and easier to debug than an autonomous agent.", "My “71% accuracy” is anecdotal: the sample is small and doesn't prove anything yet.", "Free text gets messy fast: of 115 hand-written traits, 80 were used only once."],
+        stack: ["Python", "FastAPI", "JavaScript", "SQLite", "Docker Compose", "pywebview", "Langfuse", "Ollama"] }
+    ],
+    F: [
+      { t: "Specify before building", d: "Before the first module I write the rules: how each piece is structured, how it's validated and how each client is isolated. That way the AI doesn't improvise a different criterion in every file.",
+        yo: "I write the technical rules, user stories and data schema.", ia: "Follows them while implementing and asks me when something isn't defined." },
+      { t: "Decide the architecture and its limits", d: "I choose what lives where and what never crosses. The AI proposes; I accept, narrow or reject.",
+        yo: "I decide the layers, the services and the boundaries that aren't negotiable.", ia: "Proposes alternatives and explains what each one costs." },
+      { t: "Review and reject what doesn't fit", d: "I don't accept everything the assistant proposes. I ask what each change costs, and sometimes the right answer is not to do it.",
+        yo: "I accept, narrow or reject every proposal before it reaches the code.", ia: "Proposes changes, and sometimes widens the scope too much: that's when I have to stop it." },
+      { t: "Verify, don't trust", d: "I ask for proof, not claims: the command output, the server log, the reproduced failure. I test with my own devices and matches.",
+        yo: "I test with real use and take nothing for granted without seeing the evidence.", ia: "Writes the tests and reproduces each bug before closing it." },
+      { t: "Study what comes out and document it", d: "I still don't understand all of the code. That's why every project ends with what I learned and the key files I must be able to explain in my own words.",
+        yo: "I study the key files until I can explain their decisions.", ia: "Explains the why and leaves commits that tell it." }
+    ],
+    L: [
+      { t: "Fluent", sub: "What I do every day while directing the build.",
+        rows: [["Claude Code", "As an architecture and implementation copilot"], ["Specifying", "Requirements and rules before generating code"], ["Architecture", "Layers, services and per-client isolation"], ["Real testing", "Real use and failures reproduced before calling them fixed"]] },
+      { t: "Still learning", sub: "I understand it conceptually and use it, but I haven't mastered it yet.",
+        rows: [["Backend", "Python, FastAPI and SQLAlchemy 2.0"], ["Data", "PostgreSQL with JSONB, Alembic and Redis"], ["Agents", "LangGraph, the MCP protocol and RAG"], ["Security", "JWT, RBAC and HMAC signatures"], ["Operations", "Docker, Git and CI/CD"], ["Reading", "Angular and Kotlin: I read them, I don't write them"]] },
+      { t: "Want to learn", sub: "What I most need in order to grow.",
+        rows: [["Writing code by hand again", "I didn't always depend on AI. Since high school, at two CBTis, I programmed in Java: I knew the syntax, solved the exercises and teachers asked me to help my classmates. With AI I almost stopped writing code by hand, and I want to get that back."], ["My own tests", "Writing them myself, not just asking for them"], ["Security", "Encrypted credentials and multi-user authentication"], ["Observability", "Running and monitoring systems in production"], ["Teamwork", "Branches, reviews and CI from day one"]] }
+    ],
+    C: [
+      { short: "LLM microservices", i: "Coursera & LearningMate", d: "July 21, 2026" },
+      { short: "LLM architectures", i: "Coursera & LearningMate", d: "July 21, 2026" },
+      { short: "RAG", i: "Coursera & Starweaver", d: "July 11, 2026" },
+      { short: "MCP agents", i: "Coursera & Edureka", d: "May 8, 2026" },
+      { short: "AI agents", i: "edX & IBM", d: "April 25, 2026" },
+      { short: "Startup Garage", i: "edX & Universidad Anáhuac", d: "December 8, 2025", h: "40 hours" },
+      { short: "Financial information", i: "edX & Tecnológico de Monterrey", d: "November 24, 2024" },
+      { short: "Entrepreneurial mindset", i: "edX & Tecnológico de Monterrey", d: "November 5, 2024", h: "32 hours" }
+    ],
+    links: { "Repositorio": "Repository", "API en vivo": "Live API", "Demo del frontend": "Frontend demo", "Servidor": "Server", "App Android": "Android app" }
+  };
+  function pick(o, keys) { var r = {}; keys.forEach(function (k) { if (o[k] !== undefined) r[k] = JSON.parse(JSON.stringify(o[k])); }); return r; }
+  var ES = {
+    P: PROJECTS.map(function (p) { return pick(p, ["kind", "thesis", "desc", "state", "facts", "ia", "yo", "ap", "stack"]); }),
+    F: FLOW.map(function (f) { return pick(f, ["t", "d", "yo", "ia"]); }),
+    L: LEVELS.map(function (l) { return pick(l, ["t", "sub", "rows"]); }),
+    C: CERTS.map(function (c) { return pick(c, ["short", "i", "d", "h"]); }),
+    links: {}
+  };
+  Object.keys(MEDIA).forEach(function (k) { MEDIA[k].links.forEach(function (l) { l.es = l[0]; }); });
+  var lang = "es";
+  try { lang = localStorage.getItem("lang") || ""; } catch (e) {}
+  if (lang !== "es" && lang !== "en") lang = /^es\b/i.test(navigator.language || "es") ? "es" : "en";
+  function T(k) { return UI[lang][k]; }
+  function overlay() {
+    var src = lang === "en" ? EN : ES;
+    PROJECTS.forEach(function (p, i) { Object.assign(p, src.P[i]); });
+    FLOW.forEach(function (f, i) { Object.assign(f, src.F[i]); });
+    LEVELS.forEach(function (l, i) { Object.assign(l, src.L[i]); });
+    CERTS.forEach(function (c, i) { delete c.h; Object.assign(c, src.C[i]); });
+    Object.keys(MEDIA).forEach(function (k) { MEDIA[k].links.forEach(function (l) { l[0] = lang === "en" ? (EN.links[l.es] || l.es) : l.es; }); });
+  }
+  function monthYear(d) { return lang === "en" ? d.replace(/^(\w+) \d+, (\d+)$/, "$1 $2") : d.replace(/^\d+ de /, ""); }
+  overlay();
+
   var IC = {
     method: '<path d="M4 18c3-8 6 4 8-4s5-6 8-8"/><circle cx="4" cy="18" r="1.6"/><circle cx="20" cy="6" r="1.6"/>',
     skills: '<path d="M12 3l2.6 5.6L20 9.4l-4 4 1 5.6-5-2.8-5 2.8 1-5.6-4-4 5.4-.8z"/>',
@@ -564,23 +726,28 @@ var MEDIA = {
 
   /* ---------- nodos ---------- */
   var NODES = [
-    { id: "method", x: -540, y: -250, t: "Método", s: "Cómo trabajo con IA", ic: "method", k: 1 },
-    { id: "skills", x: -580, y: 200, t: "Skills", s: "Lo que sé y lo que me falta", ic: "skills", k: 2 },
-    { id: "certs", x: -180, y: 380, t: "Certificados", s: "8 cursos verificables", ic: "certs", k: 3 },
-    { id: "contact", x: 250, y: 390, t: "Contacto", s: "Hablemos", ic: "contact", k: 4 },
-    { id: "projects", x: 540, y: -40, t: "Proyectos", s: "4 sistemas", ic: "proj", k: 5, cluster: true }
+    { id: "method", x: -540, y: -250, tk: "nMethod", ic: "method", k: 1 },
+    { id: "skills", x: -580, y: 200, tk: "nSkills", ic: "skills", k: 2 },
+    { id: "certs", x: -180, y: 380, tk: "nCerts", ic: "certs", k: 3 },
+    { id: "contact", x: 250, y: 390, tk: "nContact", ic: "contact", k: 4 },
+    { id: "projects", x: 540, y: -40, tk: "nProj", ic: "proj", k: 5, cluster: true }
   ];
   var PPOS = [[800, -300], [950, -30], [830, 250], [580, 300]];
-  PROJECTS.forEach(function (p, i) { NODES.push({ id: "p" + i, x: PPOS[i][0], y: PPOS[i][1], t: p.title, s: p.kind.split(/[,—]/)[0], num: i, k: 6 + i, parent: "projects" }); });
+  PROJECTS.forEach(function (p, i) { NODES.push({ id: "p" + i, x: PPOS[i][0], y: PPOS[i][1], num: i, k: 6 + i, parent: "projects" }); });
+  function nodeText(n) {
+    if (n.num != null) { var p = PROJECTS[n.num]; return { t: p.title, s: p.kind.split(/[,—]/)[0] }; }
+    return { t: T(n.tk), s: T(n.tk + "S") };
+  }
   var ORDER = ["method", "p0", "p1", "p2", "p3", "skills", "certs", "contact"];
-  var NAMES = { method: "Método", p0: PROJECTS[0].title, p1: PROJECTS[1].title, p2: PROJECTS[2].title, p3: PROJECTS[3].title, skills: "Skills", certs: "Certificados", contact: "Contacto" };
+  function NAME(id) { return id.charAt(0) === "p" && id !== "projects" ? PROJECTS[+id.slice(1)].title : T({ method: "nMethod", skills: "nSkills", certs: "nCerts", contact: "nContact" }[id]); }
   var byId = {};
   NODES.forEach(function (n) { byId[n.id] = n; });
 
   var world = $("#world"), links = $("#links");
   world.insertAdjacentHTML("beforeend", NODES.map(function (n) {
     var inner = n.num != null ? "<b>" + pad(n.num) + "</b>" : "<svg viewBox='0 0 24 24'>" + IC[n.ic] + "</svg>";
-    return '<button class="node' + (n.cluster ? " clu" : "") + '" data-node="' + n.id + '" style="left:' + n.x + "px;top:" + n.y + "px;--k:" + n.k + (n.num != null ? ";--d:70px" : "") + '" data-cur="' + (n.cluster ? "Ver" : "Abrir") + '" aria-label="' + esc(n.t) + '"><span class="o">' + inner + '</span><span class="t"><b>' + esc(n.t) + "</b><span>" + esc(n.s) + "</span></span></button>";
+    var x = nodeText(n);
+    return '<button class="node' + (n.cluster ? " clu" : "") + '" data-node="' + n.id + '" style="left:' + n.x + "px;top:" + n.y + "px;--k:" + n.k + (n.num != null ? ";--d:70px" : "") + '" data-cur="' + T(n.cluster ? "view" : "open") + '" aria-label="' + esc(x.t) + '"><span class="o">' + inner + '</span><span class="t"><b>' + esc(x.t) + "</b><span>" + esc(x.s) + "</span></span></button>";
   }).join(""));
   // conexiones
   var paths = [];
@@ -723,8 +890,9 @@ var MEDIA = {
     });
   }
   var curP = null;
+  var curTab = 0;
   function setSeg(t) {
-    var seg = $(".seg", pin); if (!seg || curP == null) return;
+    var seg = $(".seg", pin); if (!seg || curP == null) return; curTab = t;
     seg.style.setProperty("--t", t);
     $$("button", seg).forEach(function (b, i) { b.classList.toggle("on", i === t); });
     var p = PROJECTS[curP], L = [p.yo, p.ia, p.ap][t];
@@ -734,37 +902,37 @@ var MEDIA = {
     curP = null;
     if (id.charAt(0) === "p") {
       var i = +id.slice(1), p = PROJECTS[i], m = MEDIA[p.id] || { links: [] }; curP = i;
-      return '<p class="lbl rv">Proyecto ' + pad(i) + '</p><h2 class="ph rv" style="--s:1">' + esc(p.title) + '</h2><p class="pk rv" style="--s:2">' + esc(p.kind) + "</p>" +
+      return '<p class="lbl rv">' + T("project") + ' ' + pad(i) + '</p><h2 class="ph rv" style="--s:1">' + esc(p.title) + '</h2><p class="pk rv" style="--s:2">' + esc(p.kind) + "</p>" +
         '<p class="th rv" style="--s:3">' + esc(p.thesis) + '</p><p class="ds rv" style="--s:4">' + esc(p.desc) + '</p><p class="st rv" style="--s:5"><i></i>' + esc(p.state) + "</p>" +
         '<dl class="fx">' + p.facts.map(function (f, j) { return '<div class="rv" style="--s:' + (6 + j) + '"><dd data-count="' + esc(f[0]) + '">0</dd><dt>' + esc(f[1]) + "</dt></div>"; }).join("") + "</dl>" +
-        '<div class="seg rv" style="--s:10" role="tablist"><i></i><button role="tab" data-t="0">Lo que decidí</button><button role="tab" data-t="1">Lo que hizo la IA</button><button role="tab" data-t="2">Lo que aprendí</button></div><div class="tabs rv" style="--s:11"></div>' +
+        '<div class="seg rv" style="--s:10" role="tablist"><i></i><button role="tab" data-t="0">' + T("tDecided") + '</button><button role="tab" data-t="1">' + T("tAI") + '</button><button role="tab" data-t="2">' + T("tLearned") + '</button></div><div class="tabs rv" style="--s:11"></div>' +
         '<ul class="stk rv" style="--s:12">' + p.stack.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + '</ul><div class="lk rv" style="--s:13">' +
-        m.links.map(function (l) { return l[1] ? '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + ARR + "</a>" : "<span>" + esc(l[0]) + " · pronto</span>"; }).join("") + "</div>";
+        m.links.map(function (l) { return l[1] ? '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + ARR + "</a>" : "<span>" + esc(l[0]) + " · " + T("soon") + "</span>"; }).join("") + "</div>";
     }
     if (id === "method") {
-      return '<p class="lbl rv">Método</p><h2 class="ph rv" style="--s:1">Cómo trabajo <em>con IA</em></h2><p class="pk rv" style="--s:2">Cinco pasos que repito en cada proyecto: qué hago yo, qué hace la IA y en qué proyecto se nota.</p><ol class="ms" style="margin-top:14px">' +
-        FLOW.map(function (f, i) { return '<li class="rv" style="--s:' + (3 + i) + '"><span class="n">' + pad(i) + "</span><div><h3>" + esc(f.t) + "</h3><p>" + esc(f.d) + '</p><div class="ro"><div><b>Yo</b>' + esc(f.yo) + '</div><div class="ia"><b>Claude Code</b>' + esc(f.ia) + "</div></div></div></li>"; }).join("") + "</ol>";
+      return '<p class="lbl rv">' + T("nMethod") + '</p><h2 class="ph rv" style="--s:1">' + T("mH") + '</h2><p class="pk rv" style="--s:2">' + T("mP") + '</p><ol class="ms" style="margin-top:14px">' +
+        FLOW.map(function (f, i) { return '<li class="rv" style="--s:' + (3 + i) + '"><span class="n">' + pad(i) + "</span><div><h3>" + esc(f.t) + "</h3><p>" + esc(f.d) + '</p><div class="ro"><div><b>' + T("me") + '</b>' + esc(f.yo) + '</div><div class="ia"><b>Claude Code</b>' + esc(f.ia) + "</div></div></div></li>"; }).join("") + "</ol>";
     }
     if (id === "skills") {
-      return '<p class="lbl rv">Skills</p><h2 class="ph rv" style="--s:1">Lo que sé <em>y lo que me falta</em></h2><p class="pk rv" style="--s:2">Un mapa honesto, de lo que domino a lo que todavía quiero aprender.</p><div style="margin-top:26px">' +
+      return '<p class="lbl rv">' + T("nSkills") + '</p><h2 class="ph rv" style="--s:1">' + T("sH") + '</h2><p class="pk rv" style="--s:2">' + T("sP") + '</p><div style="margin-top:26px">' +
         LEVELS.map(function (L, i) { return '<div class="lv rv" style="--s:' + (3 + i) + '"><h3><small>' + pad(i) + "</small>" + esc(L.t) + '</h3><p class="sub">' + esc(L.sub) + '</p><ul style="margin-top:8px">' + L.rows.map(function (r) { return "<li><b>" + esc(r[0]) + "</b><span>" + esc(r[1]) + "</span></li>"; }).join("") + "</ul></div>"; }).join("") + "</div>";
     }
     if (id === "certs") {
-      return '<p class="lbl rv">Certificados</p><h2 class="ph rv" style="--s:1">Formación <em>verificable</em></h2><p class="pk rv" style="--s:2">Ocho cursos en línea con verificación pública: cinco de IA y agentes, tres de negocios.</p><div class="cg">' +
-        CERTS.map(function (c, i) { return '<button class="rv" style="--s:' + (3 + i) + '" data-c="' + i + '" data-cur="Ver"><img src="' + c.img + '" alt="" decoding="async" loading="lazy"><h4>' + esc(c.short) + "</h4><p>" + esc(c.i) + " · " + esc(c.d.replace(/^\d+ de /, "")) + "</p></button>"; }).join("") + "</div>";
+      return '<p class="lbl rv">' + T("nCerts") + '</p><h2 class="ph rv" style="--s:1">' + T("cH") + '</h2><p class="pk rv" style="--s:2">' + T("cP") + '</p><div class="cg">' +
+        CERTS.map(function (c, i) { return '<button class="rv" style="--s:' + (3 + i) + '" data-c="' + i + '" data-cur="' + T("view") + '"><img src="' + c.img + '" alt="" decoding="async" loading="lazy"><h4>' + esc(c.short) + "</h4><p>" + esc(c.i) + " · " + esc(monthYear(c.d)) + "</p></button>"; }).join("") + "</div>";
     }
     if (id === "contact") {
-      var CL = [["Correo", SITE.email ? "mailto:" + SITE.email : ""], ["LinkedIn", SITE.linkedin], ["GitHub", SITE.github], ["CV", SITE.cv]];
-      return '<p class="lbl rv">Contacto</p><h2 class="ph rv" style="--s:1">Busco un equipo de backend o AI engineering <em>donde aprender construyendo.</em></h2><p class="pk rv" style="--s:2">Me interesan las plataformas distribuidas y los sistemas con agentes. Si construyen algo así, me gustaría conversar.</p><div class="cl">' +
-        CL.map(function (c, i) { return c[1] ? '<a class="rv" style="--s:' + (3 + i) + '" href="' + esc(c[1]) + '"' + (c[1].indexOf("mailto:") ? ' target="_blank" rel="noopener"' : "") + ">" + c[0] + ARR + "</a>" : '<span class="rv" style="--s:' + (3 + i) + '">' + c[0] + " · pronto</span>"; }).join("") +
-        '</div><div class="cm rv" style="--s:8"><span>Español nativo · Inglés B2: redacto documentación técnica y me comunico con un equipo.</span><span>Diseñado y dirigido por mí, construido con Claude.</span></div>';
+      var CL = [[T("email"), SITE.email ? "mailto:" + SITE.email : ""], ["LinkedIn", SITE.linkedin], ["GitHub", SITE.github], ["CV", SITE.cv]];
+      return '<p class="lbl rv">' + T("nContact") + '</p><h2 class="ph rv" style="--s:1">' + T("coH") + '</h2><p class="pk rv" style="--s:2">' + T("coP") + '</p><div class="cl">' +
+        CL.map(function (c, i) { return c[1] ? '<a class="rv" style="--s:' + (3 + i) + '" href="' + esc(c[1]) + '"' + (c[1].indexOf("mailto:") ? ' target="_blank" rel="noopener"' : "") + ">" + c[0] + ARR + "</a>" : '<span class="rv" style="--s:' + (3 + i) + '">' + c[0] + " · " + T("soon") + "</span>"; }).join("") +
+        '</div><div class="cm rv" style="--s:8"><span>' + T("coM1") + "</span><span>" + T("coM2") + "</span></div>";
     }
     return "";
   }
 
   /* dock */
   var dl = $("#dl"), dpill = $("#dpill");
-  dl.insertAdjacentHTML("beforeend", ORDER.map(function (id) { return '<button data-open="' + id + '">' + esc(NAMES[id]) + "</button>"; }).join(""));
+  dl.insertAdjacentHTML("beforeend", ORDER.map(function (id) { return '<button data-open="' + id + '">' + esc(NAME(id)) + "</button>"; }).join(""));
   function movePill() {
     var b = $("#dl button.on");
     if (!b) { dpill.style.opacity = 0; return; }
@@ -774,10 +942,11 @@ var MEDIA = {
 
   /* zoom certificado */
   var zoom = $("#zoom"), zinb = $("#zinb");
+  var curCert = -1;
   function openCert(i) {
-    var c = CERTS[i];
-    zinb.innerHTML = '<img src="' + c.img + '" alt="Certificado: ' + esc(c.t) + '"><div><p class="lbl">' + (c.c === "ia" ? "IA y agentes" : "Negocios") + '</p><h3 style="margin-top:10px">' + esc(c.t) + "</h3><dl><div><dt>Emisor</dt><dd>" + esc(c.i) + "</dd></div><div><dt>Fecha</dt><dd>" + esc(c.d) + "</dd></div>" + (c.h ? "<div><dt>Duración</dt><dd>" + esc(c.h) + "</dd></div>" : "") +
-      '</dl><a class="chipb solid" href="' + esc(c.u) + '" target="_blank" rel="noopener">Verificar certificado ' + ARR + "</a></div>";
+    var c = CERTS[i]; curCert = i;
+    zinb.innerHTML = '<img src="' + c.img + '" alt="' + T("certAria") + ': ' + esc(c.t) + '"><div><p class="lbl">' + T(c.c === "ia" ? "tagAI" : "tagBiz") + '</p><h3 style="margin-top:10px">' + esc(c.t) + "</h3><dl><div><dt>" + T("issuer") + "</dt><dd>" + esc(c.i) + "</dd></div><div><dt>" + T("date") + "</dt><dd>" + esc(c.d) + "</dd></div>" + (c.h ? "<div><dt>" + T("duration") + "</dt><dd>" + esc(c.h) + "</dd></div>" : "") +
+      '</dl><a class="chipb solid" href="' + esc(c.u) + '" target="_blank" rel="noopener">' + T("verify") + " " + ARR + "</a></div>";
     zoom.classList.add("on");
   }
   function closeZoom() { zoom.classList.remove("on"); }
@@ -818,13 +987,53 @@ var MEDIA = {
   addEventListener("pointerup", function () { ring.classList.remove("press"); });
   (function rl() { var dx = mx - rx, dy = my - ry; if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) { rx += dx * 0.5; ry += dy * 0.5; ring.style.transform = "translate3d(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px,0)"; } requestAnimationFrame(rl); })();
 
+  /* ---------- cambiar idioma ---------- */
+  var langEl = $("#lang");
+  function applyLang() {
+    root.lang = lang; document.title = T("title");
+    var md = $('meta[name="description"]'); if (md) md.content = T("desc");
+    $$("[data-i18n]").forEach(function (el) { el.textContent = T(el.getAttribute("data-i18n")); });
+    $$("[data-i18n-html]").forEach(function (el) { el.innerHTML = T(el.getAttribute("data-i18n-html")); });
+    $$("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", T(el.getAttribute("data-i18n-aria"))); });
+    $$("[data-i18n-cur]").forEach(function (el) { el.setAttribute("data-cur", T(el.getAttribute("data-i18n-cur"))); });
+    $$(".node").forEach(function (b) {
+      var n = byId[b.getAttribute("data-node")], x = nodeText(n);
+      b.setAttribute("aria-label", x.t); b.setAttribute("data-cur", T(n.cluster ? "view" : "open"));
+      $(".t b", b).textContent = x.t; $(".t span", b).textContent = x.s;
+    });
+    $$("#dl button").forEach(function (b) { b.textContent = NAME(b.getAttribute("data-open")); });
+    $$("button", langEl).forEach(function (b) { b.setAttribute("aria-checked", b.getAttribute("data-lang") === lang); });
+    langEl.style.setProperty("--l", lang === "en" ? 1 : 0);
+    if (tb) tlabel();
+  }
+  function setLang(l) {
+    if (l === lang) return;
+    function swap() {
+      lang = l; try { localStorage.setItem("lang", l); } catch (e) {}
+      overlay(); applyLang();
+      if (openId) {
+        var tab = curTab, st = pscroll.scrollTop; pin.innerHTML = render(openId); pscroll.scrollTop = st;
+        $$("[data-count]", pin).forEach(function (el) { el.textContent = el.getAttribute("data-count"); });
+        setSeg(tab);
+      }
+      if (zoom.classList.contains("on") && curCert >= 0) openCert(curCert);
+      requestAnimationFrame(movePill);
+    }
+    if (!document.startViewTransition) { swap(); return; }
+    root.classList.add("vt-lang");
+    var vt = document.startViewTransition(swap);
+    vt.finished.then(function () { root.classList.remove("vt-lang"); }, function () { root.classList.remove("vt-lang"); });
+  }
+  langEl.addEventListener("click", function (e) { var b = e.target.closest("[data-lang]"); if (b) setLang(b.getAttribute("data-lang")); });
+  applyLang();
+
   /* ---------- entrada ---------- */
   setTimeout(function () { $("#intro").classList.add("out"); body.classList.add("ready"); overview(1500); }, 550);
   setTimeout(function () { $("#intro").style.display = "none"; }, 1500);
 
   /* ---------- tema ---------- */
   var tb = $("#tbtn");
-  function tlabel() { tb.setAttribute("aria-label", root.dataset.theme === "dark" ? "Cambiar a tema claro" : "Cambiar a tema oscuro"); }
+  function tlabel() { tb.setAttribute("aria-label", T(root.dataset.theme === "dark" ? "toLight" : "toDark")); }
   function applyTheme(t) { root.dataset.theme = t; var mt = $('meta[name="theme-color"]'); if (mt) mt.content = t === "dark" ? "#07060b" : "#f2efe9"; try { localStorage.setItem("theme", t); } catch (e) {} tlabel(); }
   tlabel();
   tb.addEventListener("click", function () {

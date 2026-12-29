@@ -320,7 +320,7 @@ html.vt-lang::view-transition-new(root){animation:lgIn .5s cubic-bezier(.2,.75,.
     <svg class="links" id="links" viewBox="-900 -600 2200 1300" aria-hidden="true"></svg>
     <section class="hub" id="hub" data-x="0" data-y="0">
       <div class="top">
-        <div class="av"><i>os</i><div><b>Octavio Sánchez Mendoza</b><span data-i18n="role">Ingeniería en Software · último cuatrimestre</span></div></div>
+        <div class="av"><i>os</i><div><b>Octavio Sánchez Mendoza</b><span data-i18n="role">Ingeniería en Software · materias concluidas</span></div></div>
         <span class="live"><i></i><span data-i18n="live">Abierto a oportunidades</span></span>
       </div>
       <h1 data-i18n-html="h1">Yo decido qué se construye. <em>La IA escribe el código.</em></h1>
@@ -411,39 +411,38 @@ var SITE = {
 var MEDIA = {
   insureai: { video: "", poster: "", bg: "", aspect: "16/9",
     links: [["Repositorio", "https://github.com/OctavioSzMz17/insurance-automation-system"]] },
-  kard: { video: "", poster: "", bg: "", aspect: "16/9",
-    links: [["Backend", "https://github.com/OctavioSzMz17/KARD"], ["Frontend", "https://github.com/OctavioSzMz17/KARD-Client"], ["API en vivo", "https://kard-ex9x.onrender.com"], ["Demo del frontend", ""]] },
+  znvx: { video: "", poster: "", bg: "", aspect: "16/9", links: [] },
   lexi: { video: "", poster: "", bg: "", aspect: "9/16",
-    links: [["Servidor", "https://github.com/OctavioSzMz17/Lexi-Server"], ["App Android", ""], ["Lexi PC", ""]] },
+    links: [] },
   blair: { video: "", poster: "", bg: "", aspect: "16/9",
-    links: [["Repositorio", ""]] }
+    links: [["Repositorio", "https://github.com/OctavioSzMz17/Blair-Assistant"]] }
 };
   var PROJECTS = [
+    { id: "znvx", icon: "store", mode: "lattice", hue: 162, title: "ZNVX BX",
+      kind: "Punto de venta, inventario y pedidos para negocios pequeños",
+      thesis: "Si falta un producto, no se pierde el pedido.",
+      desc: "El cliente pide desde su celular con un código QR y el negocio prepara, pesa y cobra. Cada negocio solo puede ver sus propios datos, y la base de datos lo garantiza.",
+      state: "En ambiente de pruebas en AWS; el código es privado",
+      facts: [["9", "módulos"], ["93", "endpoints"], ["1.2k", "pruebas automatizadas"], ["67", "pull requests"]],
+      ia: ["Escribió el código del backend, del frontend y las pruebas, siguiendo las reglas escritas.", "Propuso alternativas para cada decisión, con ejemplos y lo que costaba cada una."],
+      yo: ["Pedí que lo que se pide por pieza se cobre por peso: el cliente ve un aproximado y paga lo que marca la báscula.", "Elegí dividir la cuenta dentro de un mismo pedido, para pagar junto o por separado sin esperar dos turnos.", "Definí que, si falta un producto, se quite solo ese y no se cancele todo el pedido.", "Hago yo el merge y la publicación de cada versión."],
+      ap: ["Idempotencia: si se va el internet y se vuelve a tocar «Cobrar», la venta no se registra dos veces.", "Row-Level Security: la base de datos misma impide que un negocio vea los datos de otro.", "La descripción de un pull request no basta: también hay que mirar los archivos y las pruebas."],
+      stack: ["Python", "FastAPI", "PostgreSQL con RLS", "React", "TypeScript", "Docker", "AWS", "Cloudflare", "GitHub Actions"] },
     { id: "insureai", icon: "shield", mode: "shield", hue: 195, title: "InsureAI (LIA)",
       kind: "Automatización de siniestros de seguros con agentes LLM",
       thesis: "El modelo propone, el sistema decide.",
       desc: "Dos agentes leen el documento de un siniestro y razonan sobre él, pero ninguno puede escribir en la base de datos. Una capa determinística verifica los hechos clave y nada se guarda sin la aprobación de una persona.",
-      state: "Pull request abierto en revisión; queda un job de CI por arreglar",
+      state: "Integrado en main, con todas las pruebas de CI en verde",
       facts: [["25", "casos adversariales"], ["6", "invariantes de seguridad"], ["5", "bugs reales encontrados"], ["7", "jobs de CI"]],
       ia: ["Implementó los agentes LangGraph, los 4 servidores MCP y el orquestador.", "Escribió la suite adversarial, la capa de observabilidad y el pipeline de CI."],
       yo: ["Diseñé la arquitectura: los agentes proponen y solo un humano confirma lo que se persiste.", "Pedí un análisis completo antes de construir y frené a la IA entre fases.", "Propuse un portal de cliente donde la póliza sea una entrada controlada por el servidor, para volver imposible el error en vez de solo detectarlo. Aún no está construido."],
       ap: ["Con 183 pruebas unitarias en verde, la ruta de aprobación humana estaba rota: ninguna cruzaba la serialización.", "El rastreo falla abierto y la compuerta de escritura falla cerrado, porque el costo de equivocarse es distinto.", "Debo frenar a la IA cuando amplía el alcance: pedí un CI y terminó migrando una librería de autenticación."],
       stack: ["Python", "FastAPI", "LangGraph", "MCP sobre SSE", "PostgreSQL", "Redis", "JWT y RBAC", "HMAC-SHA256", "Docker", "GitHub Actions", "Langfuse"] },
-    { id: "kard", icon: "store", mode: "lattice", hue: 162, title: "KARD",
-      kind: "Marketplace SaaS B2B2C multi-tenant",
-      thesis: "Dos identidades que nunca se cruzan.",
-      desc: "Restaurantes y ópticas se registran solos, configuran su tienda y venden. Los clientes descubren tiendas y compran con un checkout que descuenta inventario y recetas en una sola transacción.",
-      state: "Backend en producción en Render; el frontend aún no está desplegado",
-      facts: [["43", "endpoints"], ["10", "tablas"], ["31", "pruebas"], ["40", "commits"]],
-      ia: ["Implementó los 14 módulos del backend y del frontend con la misma estructura de cuatro archivos.", "Escribió las 31 pruebas y los commits que explican el porqué de cada cambio."],
-      yo: ["Escribí las reglas técnicas (19 secciones), las historias de usuario y el esquema antes del primer módulo.", "Definí que el tenant_id salga del token verificado, nunca del request.", "Rechacé migrar productos a MongoDB: habría roto la atomicidad del checkout.", "Pedí centralizar la URL del backend, que estaba escrita a mano en 9 archivos."],
-      ap: ["Cómo evitar que dos compras se pisen: bloqueo de filas con SELECT … FOR UPDATE.", "Sin integración continua, una carpeta mal nombrada impidió arrancar las pruebas y nadie lo notó.", "La disciplina de ramas se me degradó: los últimos commits fueron directo a main."],
-      stack: ["Python", "FastAPI", "SQLAlchemy 2.0", "PostgreSQL con JSONB", "Redis", "Angular", "TypeScript", "Docker", "Render"] },
     { id: "lexi", icon: "voice", mode: "voice", hue: 268, title: "LEXI",
       kind: "Asistente de hogar por voz, en español de México",
       thesis: "Un agente no puede decir «listo» sin haberlo hecho.",
       desc: "Desde el celular controlo la tele Samsung, la computadora y una lámpara inteligente. Un servidor con LangGraph decide qué herramienta usar y guardas fuera del modelo comprueban que lo pedido sí ocurrió.",
-      state: "Servidor en GitHub; la app Android y el cliente de PC aún no están subidos",
+      state: "Funciona con mis propios dispositivos; el código es privado",
       facts: [["338", "pruebas automatizadas"], ["3", "componentes"], ["18.8k", "líneas de código"], ["30", "commits en el servidor"]],
       ia: ["Escribió la app en Kotlin, el servidor del agente, el cliente de PC y las 338 pruebas.", "Diagnosticó fallos con consultas de solo lectura y reprodujo cada error contra el modelo."],
       yo: ["Escribí los documentos técnicos de las Fases 1 y 2.", "Fijé la regla: la lógica de los aparatos vive en el servidor y la app solo custodia credenciales, con una única excepción acotada.", "Probé todo con mi tele, lámpara, PC y celular reales, y reporté cada fallo con su síntoma.", "Rechacé guardar el PIN del PC en la app tras entender el riesgo."],
@@ -453,7 +452,7 @@ var MEDIA = {
       kind: "Ayuda en vivo para un juego de caza de fantasmas en Roblox",
       thesis: "El ranking lo calcula el código, no el modelo.",
       desc: "Marcas las evidencias y conductas que observas durante la partida y la herramienta ordena los 21 fantasmas por probabilidad. Un modo aparte guarda cada partida real para mejorar el catálogo.",
-      state: "Funciona en local; falta publicar el repositorio",
+      state: "Funciona en local; el código está en GitHub",
       facts: [["21", "fantasmas"], ["68", "rasgos catalogados"], ["24", "partidas reales registradas"], ["3.2k", "líneas de código"]],
       ia: ["Implementó la interfaz web, el servidor, los pipelines del agente, Docker y el overlay nativo.", "Investigó la wiki de la comunidad y la cruzó con mi hoja de cálculo."],
       yo: ["Noté que casi todos los fantasmas hacen lo mismo y que lo que los distingue es cuánto, cuándo y con qué intensidad.", "Diseñé el modo aprendizaje: autoguardado de partidas y notas que hacen crecer el catálogo.", "Decidí que el modelo de lenguaje solo redacte comentarios y no calcule el ranking.", "Jugué 24 partidas reales para validar y corregir."],
@@ -463,19 +462,19 @@ var MEDIA = {
   var FLOW = [
     { icon: "spec", t: "Especificar antes de construir", d: "Antes del primer módulo escribo las reglas: cómo se estructura cada pieza, cómo se valida y cómo se aísla cada cliente. Así la IA no improvisa un criterio distinto en cada archivo.",
       yo: "Escribo las reglas técnicas, las historias de usuario y el esquema de datos.", ia: "Las sigue al implementar y me pregunta cuando algo no está definido.",
-      ev: [[1, "19 secciones de reglas, historias y esquema antes del primer módulo"], [2, "Documentos técnicos de las Fases 1 y 2 antes de generar código"]] },
+      ev: [[0, "Reglas escritas de arquitectura, datos y seguridad antes del primer módulo"], [2, "Documentos técnicos de las Fases 1 y 2 antes de generar código"]] },
     { icon: "arch", t: "Decidir la arquitectura y sus límites", d: "Elijo qué vive dónde y qué nunca se cruza. La IA propone; yo acepto, acoto o rechazo.",
       yo: "Decido las capas, los servicios y las fronteras que no se negocian.", ia: "Propone alternativas y me explica lo que cuesta cada una.",
-      ev: [[2, "La lógica de los aparatos vive en el servidor; la app solo custodia credenciales"], [0, "Los agentes no escriben en la base de datos; solo un humano confirma"]] },
+      ev: [[2, "La lógica de los aparatos vive en el servidor; la app solo custodia credenciales"], [1, "Los agentes no escriben en la base de datos; solo un humano confirma"]] },
     { icon: "reject", t: "Revisar y rechazar lo que no conviene", d: "No acepto todo lo que propone el asistente. Pregunto cuánto cuesta cada cambio y a veces la respuesta correcta es no hacerlo.",
       yo: "Acepto, acoto o rechazo cada propuesta antes de que llegue al código.", ia: "Propone cambios, y a veces amplía el alcance de más: ahí tengo que frenarla.",
-      ev: [[1, "Rechacé migrar a MongoDB: rompía la atomicidad del checkout"], [2, "Rechacé guardar el PIN del PC en la app tras entender el riesgo"], [0, "Pedí un CI y la IA migró una librería que nadie pidió: debí frenarla"]] },
+      ev: [[0, "Rechacé cancelar todo el pedido por un solo producto que falta"], [2, "Rechacé guardar el PIN del PC en la app tras entender el riesgo"], [1, "Pedí un CI y la IA migró una librería que nadie pidió: debí frenarla"]] },
     { icon: "verify", t: "Verificar, no confiar", d: "Pido la prueba, no la afirmación: la salida del comando, el log del servidor, el fallo reproducido. Pruebo con mis propios dispositivos y partidas.",
       yo: "Pruebo con uso real y no doy nada por hecho sin ver la evidencia.", ia: "Escribe las pruebas y reproduce cada error antes de cerrarlo.",
-      ev: [[2, "Cada fallo se reprodujo contra el modelo antes de darlo por resuelto"], [3, "24 partidas reales para ajustar el catálogo"], [0, "Una suite que asume al modelo completamente comprometido"]] },
+      ev: [[2, "Cada fallo se reprodujo contra el modelo antes de darlo por resuelto"], [3, "24 partidas reales para ajustar el catálogo"], [1, "Una suite que asume al modelo completamente comprometido"]] },
     { icon: "learn", t: "Estudiar lo que sale y documentarlo", d: "Todavía no entiendo todo el código. Por eso cada proyecto termina con lo que aprendí y con los archivos clave que debo poder explicar con mis palabras.",
       yo: "Estudio los archivos clave hasta poder explicar sus decisiones.", ia: "Me explica el porqué y deja commits que lo cuentan.",
-      ev: [[1, "Commits que explican el porqué de cada cambio"], [0, "Cuatro archivos clave que debo poder explicar en una entrevista"]] }
+      ev: [[0, "Commits que explican el porqué de cada cambio"], [1, "Cuatro archivos clave que debo poder explicar en una entrevista"]] }
   ];
   var CERTS = [
     { icon: "cubes", short: "Microservicios LLM", t: "Architect Resilient LLM Microservices for Scale", i: "Coursera y LearningMate", d: "21 de julio de 2026", c: "ia", hue: 200, u: "https://coursera.org/verify/THMQOOBCQ9DP", img: CERT_IMG[0] },
@@ -493,10 +492,10 @@ var MEDIA = {
       rows: [["Claude Code", "Como copiloto de arquitectura e implementación"], ["Especificar", "Requisitos y reglas antes de generar código"], ["Arquitectura", "Capas, servicios y aislamiento por cliente"], ["Pruebas reales", "Uso real y fallos reproducidos antes de darlos por resueltos"]] },
     { icon: "sprout", hue: 150, t: "Lo estoy aprendiendo", sub: "Lo entiendo en concepto y lo uso, pero aún no lo domino.",
       chips: ["Python", "FastAPI", "PostgreSQL", "Redis", "LangGraph", "MCP", "RAG", "JWT y RBAC", "Docker", "CI/CD"],
-      rows: [["Backend", "Python, FastAPI y SQLAlchemy 2.0"], ["Datos", "PostgreSQL con JSONB, Alembic y Redis"], ["Agentes", "LangGraph, el protocolo MCP y RAG"], ["Seguridad", "JWT, RBAC y firmas HMAC"], ["Operación", "Docker, Git y CI/CD"], ["Leyendo", "Angular y Kotlin: los leo, no los escribo"]] },
+      rows: [["Backend", "Python, FastAPI y SQLAlchemy 2.0"], ["Datos", "PostgreSQL con JSONB, Alembic y Redis"], ["Agentes", "LangGraph, el protocolo MCP y RAG"], ["Seguridad", "JWT, RBAC y firmas HMAC"], ["Operación", "Docker, Git y CI/CD"], ["Frontend", "JavaScript, TypeScript y React"], ["Retomando", "Kotlin, Dart y SQL: los escribí a mano en la prepa; hoy los leo más de lo que los escribo"]] },
     { icon: "compass", hue: 40, t: "Quiero aprender", sub: "Lo que más me falta para crecer.",
       chips: ["Código a mano", "Mis pruebas", "Seguridad", "Observabilidad", "Trabajo en equipo"],
-      rows: [["Retomar el código a mano", "No siempre dependí de la IA. Desde la prepa, en dos CBTis, programaba en Java: me sabía la sintaxis, resolvía los ejercicios y los profesores me pedían ayudar a mis compañeros. Con la IA dejé casi de escribir a mano, y quiero recuperarlo."], ["Mis propias pruebas", "Escribirlas yo, no solo pedirlas"], ["Seguridad", "Credenciales cifradas y autenticación multiusuario"], ["Observabilidad", "Operar y monitorear sistemas en producción"], ["Equipo", "Ramas, revisiones y CI desde el primer día"]] }
+      rows: [["Retomar el código a mano", "No siempre dependí de la IA. Desde la prepa, en dos CBTis, programaba en Java: me sabía la sintaxis, resolvía los ejercicios y los profesores me pedían ayudar a mis compañeros. Con la IA dejé casi de escribir a mano, y quiero recuperarlo."], ["Mis propias pruebas", "Escribirlas yo, no solo pedirlas"], ["Seguridad", "Credenciales cifradas y autenticación multiusuario"], ["Observabilidad", "Operar y monitorear sistemas en producción"], ["Equipo", "Revisar código con otras personas, no solo en proyectos propios"]] }
   ];
 
 </script>
@@ -573,7 +572,7 @@ var MEDIA = {
     es: {
       title: "Octavio Sánchez Mendoza | Ingeniería de software con agentes de IA",
       desc: "Portafolio de Octavio Sánchez Mendoza: arquitectura backend y sistemas con agentes LLM, construidos dirigiendo a Claude Code.",
-      mapSub: "Mapa del portafolio", role: "Ingeniería en Software · último cuatrimestre", live: "Abierto a oportunidades",
+      mapSub: "Mapa del portafolio", role: "Ingeniería en Software · materias concluidas", live: "Abierto a oportunidades",
       h1: "Yo decido qué se construye. <em>La IA escribe el código.</em>",
       lead: "Diseño la arquitectura de sistemas backend con agentes de IA, dirijo a Claude Code para construirlos y compruebo que funcionen. Lo digo de frente porque es parte de lo que sé hacer.",
       seeProjects: "Ver proyectos", howIWork: "Cómo trabajo", talk: "Hablemos",
@@ -593,12 +592,12 @@ var MEDIA = {
       tagAI: "IA y agentes", tagBiz: "Negocios", issuer: "Emisor", date: "Fecha", duration: "Duración", verify: "Verificar certificado",
       coH: "Busco un equipo de backend o AI engineering <em>donde aprender construyendo.</em>",
       coP: "Me interesan las plataformas distribuidas y los sistemas con agentes. Si construyen algo así, me gustaría conversar.",
-      email: "Correo", coM1: "Español nativo · Inglés B2: redacto documentación técnica y me comunico con un equipo.", coM2: "Diseñado y dirigido por mí, construido con Claude."
+      email: "Correo", coM1: "Español nativo · Inglés intermedio: buena lectura, nivel conversacional y mejorando la escucha.", coM2: "Diseñado y dirigido por mí, construido con Claude."
     },
     en: {
       title: "Octavio Sánchez Mendoza | Software engineering with AI agents",
       desc: "Portfolio of Octavio Sánchez Mendoza: backend architecture and LLM agent systems, built by directing Claude Code.",
-      mapSub: "Portfolio map", role: "Software Engineering · final term", live: "Open to opportunities",
+      mapSub: "Portfolio map", role: "Software Engineering · coursework completed", live: "Open to opportunities",
       h1: "I decide what gets built. <em>AI writes the code.</em>",
       lead: "I design the architecture of backend systems with AI agents, direct Claude Code to build them and verify that they work. I say it upfront because it's part of what I know how to do.",
       seeProjects: "See projects", howIWork: "How I work", talk: "Let's talk",
@@ -618,33 +617,33 @@ var MEDIA = {
       tagAI: "AI & agents", tagBiz: "Business", issuer: "Issuer", date: "Date", duration: "Duration", verify: "Verify certificate",
       coH: "I'm looking for a backend or AI engineering team <em>where I can learn by building.</em>",
       coP: "I'm interested in distributed platforms and agent systems. If you're building something like that, I'd love to talk.",
-      email: "Email", coM1: "Native Spanish · English B2: I write technical documentation and communicate with a team.", coM2: "Designed and directed by me, built with Claude."
+      email: "Email", coM1: "Native Spanish · Intermediate English: good reading, conversational speaking, improving my listening.", coM2: "Designed and directed by me, built with Claude."
     }
   };
   var EN = {
     P: [
+      { kind: "Point of sale, inventory and orders for small businesses",
+        thesis: "A missing product doesn't cost you the order.",
+        desc: "Customers order from their phone with a QR code, and the business prepares, weighs and charges. Each business can only see its own data, and the database enforces it too.",
+        state: "Running in an AWS test environment; the code is private",
+        facts: [["9", "modules"], ["93", "endpoints"], ["1.2k", "automated tests"], ["67", "pull requests"]],
+        ia: ["Wrote the backend, the frontend and the tests, following the written rules.", "Proposed alternatives for each decision, with examples and what each one cost."],
+        yo: ["I asked for products ordered by the piece to be charged by weight: the customer sees an estimate and pays what the scale shows.", "I chose to split the bill inside a single order, to pay together or separately without waiting for two turns.", "I decided that when a product is missing, only that product is removed instead of cancelling the whole order.", "I do the merge and the release of every version myself."],
+        ap: ["Idempotency: if the connection drops and “Charge” is tapped again, the sale isn't recorded twice.", "Row-Level Security: the database itself keeps one business from seeing another's data.", "A pull request description isn't enough: I also have to look at the files and the tests."],
+        stack: ["Python", "FastAPI", "PostgreSQL with RLS", "React", "TypeScript", "Docker", "AWS", "Cloudflare", "GitHub Actions"] },
       { kind: "Insurance claims automation with LLM agents",
         thesis: "The model proposes, the system decides.",
         desc: "Two agents read a claim document and reason about it, but neither can write to the database. A deterministic layer verifies the key facts and nothing is saved without a person's approval.",
-        state: "Pull request open for review; one CI job still to fix",
+        state: "Merged into main, with every CI check passing",
         facts: [["25", "adversarial cases"], ["6", "safety invariants"], ["5", "real bugs found"], ["7", "CI jobs"]],
         ia: ["Implemented the LangGraph agents, the 4 MCP servers and the orchestrator.", "Wrote the adversarial suite, the observability layer and the CI pipeline."],
         yo: ["I designed the architecture: agents propose and only a human confirms what gets persisted.", "I asked for a full analysis before building and paused the AI between phases.", "I proposed a customer portal where the policy is a server-controlled input, to make the error impossible instead of just detecting it. Not built yet."],
         ap: ["With 183 unit tests passing, the human approval path was broken: none of them crossed serialization.", "Tracing fails open and the write gate fails closed, because the cost of being wrong is different.", "I have to stop the AI when it widens the scope: I asked for CI and it ended up migrating an authentication library."],
         stack: ["Python", "FastAPI", "LangGraph", "MCP over SSE", "PostgreSQL", "Redis", "JWT & RBAC", "HMAC-SHA256", "Docker", "GitHub Actions", "Langfuse"] },
-      { kind: "Multi-tenant B2B2C SaaS marketplace",
-        thesis: "Two identities that never cross.",
-        desc: "Restaurants and optical shops sign up on their own, set up their store and sell. Customers discover stores and buy through a checkout that deducts inventory and prescriptions in a single transaction.",
-        state: "Backend in production on Render; the frontend isn't deployed yet",
-        facts: [["43", "endpoints"], ["10", "tables"], ["31", "tests"], ["40", "commits"]],
-        ia: ["Implemented the 14 backend and frontend modules with the same four-file structure.", "Wrote the 31 tests and commits that explain the why behind each change."],
-        yo: ["I wrote the technical rules (19 sections), the user stories and the schema before the first module.", "I defined that tenant_id comes from the verified token, never from the request.", "I rejected migrating products to MongoDB: it would have broken checkout atomicity.", "I asked to centralize the backend URL, which was hardcoded in 9 files."],
-        ap: ["How to keep two purchases from colliding: row locking with SELECT … FOR UPDATE.", "Without continuous integration, a misnamed folder kept the tests from running and nobody noticed.", "My branch discipline slipped: the last commits went straight to main."],
-        stack: ["Python", "FastAPI", "SQLAlchemy 2.0", "PostgreSQL with JSONB", "Redis", "Angular", "TypeScript", "Docker", "Render"] },
       { kind: "Voice home assistant in Mexican Spanish",
         thesis: "An agent can't say “done” without having done it.",
         desc: "From my phone I control the Samsung TV, the computer and a smart lamp. A LangGraph server decides which tool to use, and guards outside the model check that what was asked actually happened.",
-        state: "Server on GitHub; the Android app and PC client aren't uploaded yet",
+        state: "Works with my own devices; the code is private",
         facts: [["338", "automated tests"], ["3", "components"], ["18.8k", "lines of code"], ["30", "commits on the server"]],
         ia: ["Wrote the Kotlin app, the agent server, the PC client and the 338 tests.", "Diagnosed failures with read-only queries and reproduced each bug against the model."],
         yo: ["I wrote the Phase 1 and Phase 2 technical documents.", "I set the rule: device logic lives on the server and the app only holds credentials, with a single scoped exception.", "I tested everything with my real TV, lamp, PC and phone, and reported each failure with its symptom.", "I rejected storing the PC PIN in the app after understanding the risk."],
@@ -653,7 +652,7 @@ var MEDIA = {
       { kind: "Live helper for a ghost-hunting game on Roblox",
         thesis: "The ranking is computed by code, not by the model.",
         desc: "You mark the evidence and behaviors you observe during the match and the tool ranks the 21 ghosts by probability. A separate mode saves every real match to improve the catalog.",
-        state: "Works locally; the repository isn't published yet",
+        state: "Works locally; the code is on GitHub",
         facts: [["21", "ghosts"], ["68", "cataloged traits"], ["24", "real matches logged"], ["3.2k", "lines of code"]],
         ia: ["Implemented the web UI, the server, the agent pipelines, Docker and the native overlay.", "Researched the community wiki and cross-checked it with my spreadsheet."],
         yo: ["I noticed almost every ghost does the same things; what sets them apart is how much, when and how intensely.", "I designed the learning mode: auto-saved matches and notes that grow the catalog.", "I decided the language model only writes comments and doesn't compute the ranking.", "I played 24 real matches to validate and correct."],
@@ -676,9 +675,9 @@ var MEDIA = {
       { t: "Fluent", sub: "What I do every day while directing the build.",
         rows: [["Claude Code", "As an architecture and implementation copilot"], ["Specifying", "Requirements and rules before generating code"], ["Architecture", "Layers, services and per-client isolation"], ["Real testing", "Real use and failures reproduced before calling them fixed"]] },
       { t: "Still learning", sub: "I understand it conceptually and use it, but I haven't mastered it yet.",
-        rows: [["Backend", "Python, FastAPI and SQLAlchemy 2.0"], ["Data", "PostgreSQL with JSONB, Alembic and Redis"], ["Agents", "LangGraph, the MCP protocol and RAG"], ["Security", "JWT, RBAC and HMAC signatures"], ["Operations", "Docker, Git and CI/CD"], ["Reading", "Angular and Kotlin: I read them, I don't write them"]] },
+        rows: [["Backend", "Python, FastAPI and SQLAlchemy 2.0"], ["Data", "PostgreSQL with JSONB, Alembic and Redis"], ["Agents", "LangGraph, the MCP protocol and RAG"], ["Security", "JWT, RBAC and HMAC signatures"], ["Operations", "Docker, Git and CI/CD"], ["Frontend", "JavaScript, TypeScript and React"], ["Getting back to", "Kotlin, Dart and SQL: I wrote them by hand in high school; today I read them more than I write them"]] },
       { t: "Want to learn", sub: "What I most need in order to grow.",
-        rows: [["Writing code by hand again", "I didn't always depend on AI. Since high school, at two CBTis, I programmed in Java: I knew the syntax, solved the exercises and teachers asked me to help my classmates. With AI I almost stopped writing code by hand, and I want to get that back."], ["My own tests", "Writing them myself, not just asking for them"], ["Security", "Encrypted credentials and multi-user authentication"], ["Observability", "Running and monitoring systems in production"], ["Teamwork", "Branches, reviews and CI from day one"]] }
+        rows: [["Writing code by hand again", "I didn't always depend on AI. Since high school, at two CBTis, I programmed in Java: I knew the syntax, solved the exercises and teachers asked me to help my classmates. With AI I almost stopped writing code by hand, and I want to get that back."], ["My own tests", "Writing them myself, not just asking for them"], ["Security", "Encrypted credentials and multi-user authentication"], ["Observability", "Running and monitoring systems in production"], ["Teamwork", "Reviewing code with other people, not just on my own projects"]] }
     ],
     C: [
       { short: "LLM microservices", i: "Coursera & LearningMate", d: "July 21, 2026" },
@@ -690,7 +689,7 @@ var MEDIA = {
       { short: "Financial information", i: "edX & Tecnológico de Monterrey", d: "November 24, 2024" },
       { short: "Entrepreneurial mindset", i: "edX & Tecnológico de Monterrey", d: "November 5, 2024", h: "32 hours" }
     ],
-    links: { "Repositorio": "Repository", "API en vivo": "Live API", "Demo del frontend": "Frontend demo", "Servidor": "Server", "App Android": "Android app" }
+    links: { "Repositorio": "Repository" }
   };
   function pick(o, keys) { var r = {}; keys.forEach(function (k) { if (o[k] !== undefined) r[k] = JSON.parse(JSON.stringify(o[k])); }); return r; }
   var ES = {
@@ -922,7 +921,7 @@ var MEDIA = {
         CERTS.map(function (c, i) { return '<button class="rv" style="--s:' + (3 + i) + '" data-c="' + i + '" data-cur="' + T("view") + '"><img src="' + c.img + '" alt="" decoding="async" loading="lazy"><h4>' + esc(c.short) + "</h4><p>" + esc(c.i) + " · " + esc(monthYear(c.d)) + "</p></button>"; }).join("") + "</div>";
     }
     if (id === "contact") {
-      var CL = [[T("email"), SITE.email ? "mailto:" + SITE.email : ""], ["LinkedIn", SITE.linkedin], ["GitHub", SITE.github], ["CV", SITE.cv]];
+      var CL = [[T("email"), SITE.email ? "mailto:" + SITE.email : ""], ["LinkedIn", SITE.linkedin], ["GitHub", SITE.github], ["CV", SITE.cv]].filter(function (c) { return c[1]; });
       return '<p class="lbl rv">' + T("nContact") + '</p><h2 class="ph rv" style="--s:1">' + T("coH") + '</h2><p class="pk rv" style="--s:2">' + T("coP") + '</p><div class="cl">' +
         CL.map(function (c, i) { return c[1] ? '<a class="rv" style="--s:' + (3 + i) + '" href="' + esc(c[1]) + '"' + (c[1].indexOf("mailto:") ? ' target="_blank" rel="noopener"' : "") + ">" + c[0] + ARR + "</a>" : '<span class="rv" style="--s:' + (3 + i) + '">' + c[0] + " · " + T("soon") + "</span>"; }).join("") +
         '</div><div class="cm rv" style="--s:8"><span>' + T("coM1") + "</span><span>" + T("coM2") + "</span></div>";
